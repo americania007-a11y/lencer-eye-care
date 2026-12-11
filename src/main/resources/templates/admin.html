@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin · Lencer Eye Care</title>
+  <style>
+    :root { --gold: #dcae52; --bg: #0c0b0a; --panel: #1a1713; --line: rgba(220,174,82,.3); --text: #ece8e0; --muted: #b7b0a3; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, sans-serif; }
+    header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(12,11,10,.95); }
+    header b { color: var(--gold); letter-spacing: .08em; }
+    nav a { color: var(--muted); margin-right: 14px; text-decoration: none; }
+    nav a:hover { color: var(--gold); }
+    main { padding: 20px; display: grid; gap: 28px; }
+    h2 { margin: 0 0 10px; color: var(--gold); font-size: 18px; letter-spacing: .06em; text-transform: uppercase; }
+    .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    table { border-collapse: collapse; width: 100%; min-width: 760px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid rgba(220,174,82,.12); }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+    td small { color: var(--muted); display: block; }
+    a { color: var(--gold); }
+    .empty { color: var(--muted); padding: 14px; }
+    button { background: var(--gold); border: 0; border-radius: 99px; padding: 8px 16px; font-weight: 600; cursor: pointer; }
+    .warn { color: #f1a07a; font-size: 13px; }
+  </style>
+</head>
+<body>
+<header>
+  <div><b>LENCER EYE CARE</b> · Admin
+    <span class="warn" th:if="${defaultPassword}"> · Default password in use: change it before going live</span>
+  </div>
+  <nav>
+    <a href="#bookings">Bookings (<span th:text="${bookings.size()}">0</span>)</a>
+    <a href="#orders">Orders (<span th:text="${orders.size()}">0</span>)</a>
+    <a href="#messages">Messages (<span th:text="${messages.size()}">0</span>)</a>
+    <a href="/">Website</a>
+  </nav>
+  <form th:action="@{/logout}" method="post"><button type="submit">Log out <span sec:authentication="name"></span></button></form>
+</header>
+<main>
+  <section id="bookings">
+    <h2>Eye-test bookings</h2>
+    <div class="wrap">
+      <p class="empty" th:if="${bookings.isEmpty()}">No bookings yet.</p>
+      <table th:unless="${bookings.isEmpty()}">
+        <thead><tr><th>Ref / received</th><th>Name</th><th>Mobile</th><th>Age</th><th>Date &amp; slot</th><th>Where</th><th>Glasses</th></tr></thead>
+        <tbody>
+        <tr th:each="b : ${bookings}">
+          <td><span th:text="${b.reference}"></span><small th:text="${@fmt.time(b.createdAt)}"></small></td>
+          <td th:text="${b.name}"></td>
+          <td><a th:href="'tel:' + ${b.mobile}" th:text="${b.mobile}"></a><small th:if="${b.altMobile}" th:text="'Alt: ' + ${b.altMobile}"></small></td>
+          <td th:text="${b.age}"></td>
+          <td><span th:text="${b.testDate}"></span><small th:text="${b.timeSlot}"></small></td>
+          <td><span th:text="${b.visitType}"></span>
+            <small th:if="${b.street}" th:text="${b.addressLine()}"></small>
+            <small th:if="${b.latitude != null and b.longitude != null}"><a target="_blank" rel="noopener" th:href="'https://www.google.com/maps?q=' + ${b.latitude} + ',' + ${b.longitude}">Map ↗</a></small></td>
+          <td th:text="${b.wearsGlasses}"></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="orders">
+    <h2>Spectacle orders</h2>
+    <div class="wrap">
+      <p class="empty" th:if="${orders.isEmpty()}">No orders yet.</p>
+      <table th:unless="${orders.isEmpty()}">
+        <thead><tr><th>Ref / received</th><th>Customer</th><th>Items</th><th>Delivery</th><th>Prescription</th><th>Payment</th><th>Notes</th></tr></thead>
+        <tbody>
+        <tr th:each="o : ${orders}">
+          <td><span th:text="${o.reference}"></span><small th:text="${@fmt.time(o.createdAt)}"></small></td>
+          <td><span th:text="${o.name}"></span>
+            <small><a th:href="'tel:' + ${o.mobile}" th:text="${o.mobile}"></a></small>
+            <small th:if="${o.altMobile}" th:text="'Alt: ' + ${o.altMobile}"></small>
+            <small><a th:href="'mailto:' + ${o.email}" th:text="${o.email}"></a></small></td>
+          <td><div th:each="i : ${o.items}" th:text="${i.quantity} + ' × ' + ${i.productName}"></div></td>
+          <td><span th:text="${o.deliveryMode}"></span>
+            <small th:if="${o.street}" th:text="${o.addressLine()}"></small>
+            <small th:if="${o.latitude != null and o.longitude != null}"><a target="_blank" rel="noopener" th:href="'https://www.google.com/maps?q=' + ${o.latitude} + ',' + ${o.longitude}">Map ↗</a></small></td>
+          <td><span th:text="${o.prescriptionOption}"></span>
+            <small th:if="${o.prescriptionFile}"><a target="_blank" th:href="@{/admin/uploads/{f}(f=${o.prescriptionFile})}" th:text="${o.prescriptionOriginalName ?: 'View file'}"></a></small></td>
+          <td><span th:text="${o.paymentMethod}"></span><small th:text="${o.paymentStatus}"></small></td>
+          <td th:text="${o.notes}"></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="messages">
+    <h2>Contact messages</h2>
+    <div class="wrap">
+      <p class="empty" th:if="${messages.isEmpty()}">No messages yet.</p>
+      <table th:unless="${messages.isEmpty()}">
+        <thead><tr><th>Received</th><th>Name</th><th>Phone</th><th>Message</th></tr></thead>
+        <tbody>
+        <tr th:each="m : ${messages}">
+          <td th:text="${@fmt.time(m.createdAt)}"></td>
+          <td th:text="${m.name}"></td>
+          <td><a th:href="'tel:' + ${m.phone}" th:text="${m.phone}"></a></td>
+          <td style="white-space:pre-wrap" th:text="${m.message}"></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Render Blueprint: New > Blueprint, pick this GitHub repo.
+services:
+  - type: web
+    name: lencer-eye-care
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: LENCER_ADMIN_USERNAME
+        value: admin
+      - key: LENCER_ADMIN_PASSWORD
+        generateValue: true   # Render creates a random password; see it under Environment
