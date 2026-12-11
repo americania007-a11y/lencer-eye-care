@@ -38,6 +38,7 @@
         <li><a href="#home">Home</a></li>
         <li><a href="#saddam">Meet Saddam</a></li>
         <li><a href="#services">Services</a></li>
+        <li><a href="#view360">360&deg; View</a></li>
         <li><a href="#frames">Frames &amp; Order <span class="count" id="navcount" hidden>0</span></a></li>
         <li><a href="#book">Book Eye Test</a></li>
         <li><a href="#contact">Location &amp; Contact</a></li>
@@ -61,6 +62,7 @@
           <div class="btns">
             <a class="btn" href="#book">Book Eye Test</a>
             <a class="btn btn--ghost" href="#frames">Order Spectacles</a>
+            <a class="btn btn--ghost" href="#view360">See frames in 360&deg;</a>
             <a class="btn btn--ghost" href="tel:+917411790360">Call 74117 90360</a>
           </div>
         </div>
@@ -157,6 +159,41 @@
         <div class="carousel__ctrl">
           <button class="btn btn--ghost btn--sm" type="button" data-spin="-1" aria-label="Previous brand">←</button>
           <button class="btn btn--ghost btn--sm" type="button" data-spin="1" aria-label="Next brand">→</button>
+        </div>
+      </section>
+
+      <!-- 360 VIEWER -->
+      <section id="view360" aria-label="360 degree frame viewer">
+        <div class="v360 panel reveal">
+          <div class="v360__head">
+            <p class="eyebrow">360&deg; frame viewer</p>
+            <h2 class="h1 gold">Turn it, flip it, see every angle</h2>
+            <p class="muted">Drag the spectacles with your mouse or finger to rotate them all the way round. Scroll or pinch to zoom.</p>
+          </div>
+          <div class="v360__stage" id="viewer3d">
+            <span class="v360__hint" aria-hidden="true">&#8634; Drag to rotate</span>
+            <p class="v360__fallback">The 3D viewer needs a browser with WebGL. Visit the shop to try frames in person.</p>
+          </div>
+          <div class="v360__bar" role="toolbar" aria-label="Viewer controls">
+            <button class="btn btn--ghost btn--sm" type="button" data-v="spin" aria-pressed="true">Pause spin</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-v="turn">Turn 180&deg;</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-v="flip">Flip</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-v="front">Front</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-v="side">Side</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-v="back">Back</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-v="top">Top</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-v="in" aria-label="Zoom in">+</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-v="out" aria-label="Zoom out">&minus;</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-v="reset">Reset</button>
+          </div>
+          <div class="v360__fin">
+            <span class="muted">Finish: <b data-finish-name>Gold</b></span>
+            <button type="button" class="sw" data-finish="gold" aria-label="Gold" aria-pressed="true" style="--c:#d9a743"></button>
+            <button type="button" class="sw" data-finish="rose" aria-label="Rose gold" aria-pressed="false" style="--c:#d89a86"></button>
+            <button type="button" class="sw" data-finish="silver" aria-label="Silver" aria-pressed="false" style="--c:#d8dade"></button>
+            <button type="button" class="sw" data-finish="black" aria-label="Matte black" aria-pressed="false" style="--c:#1b1b1d"></button>
+            <button type="button" class="sw" data-finish="tort" aria-label="Tortoise brown" aria-pressed="false" style="--c:#6b3a1c"></button>
+          </div>
         </div>
       </section>
 
@@ -472,5 +509,6 @@
 
   <script src="js/app.js" defer></script>
   <script type="module" src="js/hero3d.js"></script>
+  <script type="module" src="js/viewer360.js"></script>
 </body>
 </html>
